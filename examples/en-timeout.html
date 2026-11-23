@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Timed out does not mean undone — backend lecture notes</title>
+  <style>
+    :root{--paper:#fbfaf6;--ink:#202d3a;--muted:#52616d;--line:#cdd4d8;--accent:#176259;--tint:#eaf3ef;--warm:#f7edda;--space:1.5rem}
+    *{box-sizing:border-box}
+    html{scroll-behavior:auto}
+    body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main,header,footer{max-width:780px;margin:auto;padding:0 28px}
+    header{padding-top:64px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+    .eyebrow{margin:0 0 16px;color:var(--accent);font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+    h1{font-size:clamp(2.3rem,5.5vw,3.5rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 24px;max-width:650px}
+    .deck{font-size:1.2rem;line-height:1.6;margin:0 0 20px}
+    .meta,.caption,.source,figcaption{color:var(--muted);font-size:.86rem;line-height:1.6}
+    .meta{margin:0}
+    nav{margin:30px 0 40px;padding-left:18px;border-left:3px solid var(--line)}
+    nav p{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+    nav ol{padding-left:23px;margin:0;font-size:.92rem}
+    nav li{padding:2px 0}
+    a{color:#105c74;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible{outline:3px solid #a85700;outline-offset:4px;border-radius:2px}
+    section{margin:0 0 48px;scroll-margin-top:20px}
+    h2{font-size:1.65rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 22px}
+    h2 .number{display:block;font-size:.77rem;font-weight:750;letter-spacing:.1em;color:var(--accent);margin-bottom:9px}
+    h3{font-size:1.1rem;line-height:1.35;margin:30px 0 10px}
+    p{margin:0 0 19px}
+    strong{font-weight:720}
+    code{font-family:ui-monospace,Consolas,monospace;font-size:.87em;background:#edf0ee;padding:.1em .25em;border-radius:3px;overflow-wrap:anywhere}
+    .principle{border-left:4px solid var(--accent);background:var(--tint);padding:20px 23px;margin:26px 0;font-size:1.07rem}
+    .principle p:last-child,.answer p:last-child,.question p:last-child{margin-bottom:0}
+    ul,ol{padding-left:26px;margin:0 0 22px}
+    li{padding-left:3px;margin:9px 0}
+    figure{margin:30px 0}
+    .flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 15px}
+    .flow li{position:relative;margin:0;padding:16px 14px;border-top:3px solid var(--accent);background:#eef0ed;font-size:.86rem;line-height:1.5}
+    .flow strong,.flow span{display:block}
+    .flow strong{font-size:.95rem;margin-bottom:9px}
+    .flow li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:40%;font-size:1.2rem;color:var(--accent)}
+    .table-scroll{overflow-x:auto;border-top:2px solid var(--ink);margin:22px 0 12px}
+    table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.55;text-align:left}
+    caption{text-align:left;font-weight:700;padding:12px 0}
+    th,td{padding:13px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+    th{font-size:.8rem;background:#eef0ed}
+    th:first-child,td:first-child{padding-left:0;width:82px;white-space:nowrap}
+    th:first-child{padding-left:10px}
+    .commit td{background:var(--tint)}
+    .timeout td{background:var(--warm)}
+    .commit td:first-child,.timeout td:first-child{padding-left:10px}
+    .question{background:var(--warm);border-top:3px solid #a06823;padding:23px;margin:26px 0}
+    .answer{border-left:3px solid var(--accent);padding:1px 0 1px 23px;margin:28px 0}
+    .question h3,.answer h3{margin-top:0}
+    .takeaway{font-size:1.13rem;font-weight:650;border-top:2px solid var(--accent);padding-top:23px}
+    footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:48px;font-size:.8rem;color:var(--muted)}
+    @media(max-width:600px){body{font-size:17px}main,header,footer{padding-left:21px;padding-right:21px}header{padding-top:35px}h1{font-size:2.55rem}.deck{font-size:1.1rem}h2{font-size:1.5rem}.flow{grid-template-columns:1fr;gap:27px}.flow li{padding:14px 16px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-26px;right:50%;transform:translateX(50%)}th,td{padding:10px 8px}th:first-child,td:first-child{width:68px}.principle,.question{padding:18px}.table-scroll{margin-left:0;margin-right:0}table{font-size:.78rem}section{margin-bottom:38px}}
+    @media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.5}main,header,footer{max-width:none;padding-left:0;padding-right:0}header{padding-top:0;padding-bottom:18px}h1{font-size:29pt;max-width:none}.deck{font-size:12pt}nav{display:none}main{padding-top:24px}section{margin-bottom:26px}h2{font-size:17pt;break-after:avoid}h3{break-after:avoid}p{orphans:3;widows:3}figure,.principle,.question{break-inside:avoid}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li:not(:last-child)::after{content:"→";top:40%;bottom:auto;right:-22px;transform:none}.table-scroll{overflow:visible}table{font-size:9pt}tr{break-inside:avoid}thead{display:table-header-group}a{color:#111}footer{padding-bottom:0}.answer{break-inside:auto}}
+  </style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Backend foundations · Lecture notes</p>
+  <h1>Timed out does not mean undone.</h1>
+  <p class="deck">A request can change the world before its reply reaches you. Understanding that gap is the starting point for safe retries.</p>
+  <p class="meta">For junior backend engineers who know HTTP · About a 10-minute read<br>Prerequisites: requests, responses, status codes, and a basic idea of database transactions.</p>
+</header>
+<main id="main">
+  <nav aria-label="Lesson outline">
+    <p>What you will be able to explain</p>
+    <ol>
+      <li><a href="#mechanism">Why a timeout leaves the outcome uncertain</a></li>
+      <li><a href="#trace">How a retry creates a second order</a></li>
+      <li><a href="#cancel">Why cancellation cannot undo a commit</a></li>
+      <li><a href="#retry">What makes repeating an operation safe</a></li>
+      <li><a href="#practice">How to investigate and test your understanding</a></li>
+    </ol>
+  </nav>
+
+  <section id="mechanism" aria-labelledby="mechanism-title">
+    <h2 id="mechanism-title"><span class="number">01 / MECHANISM</span>Success and knowledge of success happen separately</h2>
+    <p>You send <code>POST /orders</code>. After one second, your HTTP client raises a timeout exception. It is tempting to translate that into “the order was not created” and send the request again. That translation can create a duplicate order.</p>
+    <p>A <strong>timeout</strong> means that a particular waiting period expired without the expected completion being observed. It describes the waiting component’s experience. It does not, by itself, report the state of the order database. A timer in your client cannot inspect a transaction running on another machine.</p>
+    <p>For this lesson, define <strong>business success</strong> narrowly: the order has been committed to the database under the database’s configured durability guarantees. A <strong>commit</strong> completes a transaction and makes its changes part of the accepted database state. Delivering an HTTP response is a later, separate activity. Neither sending a response nor logging that it was sent proves the client received it.</p>
+    <figure aria-labelledby="flow-caption">
+      <ol class="flow">
+        <li><strong>1. Commit the order</strong><span>The database now contains the durable business result.</span></li>
+        <li><strong>2. Return confirmation</strong><span>The application sends a reply across a path that can fail.</span></li>
+        <li><strong>3. Observe the reply</strong><span>The client learns which order was created.</span></li>
+      </ol>
+      <figcaption id="flow-caption">What still has to happen after the order exists? The confirmation must travel back and be processed. A failure between steps 1 and 3 changes the client’s knowledge without reversing step 1.</figcaption>
+    </figure>
+    <p>Imagine three server histories behind the same client-side silence. The request never arrived. The request arrived and is still waiting for a database lock. Or the database committed, but the return connection stalled. The client can reach its deadline in all three histories. Silence alone cannot tell them apart.</p>
+    <div class="principle"><p><strong>At timeout, “outcome unknown” is often the correct state.</strong> The operation may be unapplied, still running, already successful, or failed. The timeout is not evidence that one particular outcome occurred.</p></div>
+    <p>A local timeout exception is also different from an HTTP <code>504 Gateway Timeout</code>. With a 504, you did receive a response: a gateway says it did not receive a timely upstream response. That still does not establish whether the upstream business operation committed. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.5">RFC 9110, §15.6.5</a> defines the gateway’s report.</p>
+  </section>
+
+  <section id="trace" aria-labelledby="trace-title">
+    <h2 id="trace-title"><span class="number">02 / WORKED TRACE</span>One purchase intent, two committed orders</h2>
+    <p><strong>Invented teaching example.</strong> A client wants one notebook and uses a 1,000 ms deadline measured from the start of each attempt. The service creates a new order for every accepted POST; it has no duplicate detection. All times below share one illustrative clock. There is one database transaction per order, and payment and shipping are outside this example.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>What happens after the first request starts?</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">What is true afterward?</th></tr></thead>
+        <tbody>
+          <tr><td>0 ms</td><td>Client sends attempt A: create one notebook order.</td><td>Client is waiting; no order yet.</td></tr>
+          <tr><td>40 ms</td><td>Server receives A and begins its transaction.</td><td>Work is in progress.</td></tr>
+          <tr class="commit"><td>120 ms</td><td>Database commits order <code>701</code>.</td><td><strong>One order exists.</strong> Client does not know its ID.</td></tr>
+          <tr><td>180 ms</td><td>Server tries to return <code>201 Created</code> with order <code>701</code>. The return path stalls.</td><td>The success response does not reach the client before its deadline.</td></tr>
+          <tr class="timeout"><td>1,000 ms</td><td>Client’s timer expires; it abandons attempt A.</td><td><strong>One order still exists.</strong> Client records a timeout.</td></tr>
+          <tr><td>1,100 ms</td><td>Client sends identical business data as attempt B.</td><td>Server interprets B as another order request.</td></tr>
+          <tr class="commit"><td>1,160 ms</td><td>Database commits order <code>702</code>.</td><td><strong>Two orders exist.</strong></td></tr>
+          <tr><td>1,300 ms</td><td>Client receives B’s success response with order <code>702</code>.</td><td>Client knows about 702; 701 remains a duplicate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">The original commit precedes the timeout by 880 ms. Attempt B completes in 200 ms, within its own deadline. A successful retry does not establish that attempt A failed.</p>
+    <p>The defect is in interpreting repeated messages as repeated intentions. The customer intended one purchase, but each network attempt became a new business operation. Identical item and quantity fields are not enough to identify a duplicate: a customer can legitimately buy the same notebook twice.</p>
+    <p>Now change just one event: suppose A is still running at 1,000 ms and commits at 1,050 ms. The timeout still does not cancel it automatically. If B follows, the same duplication can occur. The ambiguity includes both <em>already completed</em> and <em>will complete after the caller stops waiting</em>.</p>
+  </section>
+
+  <section id="cancel" aria-labelledby="cancel-title">
+    <h2 id="cancel-title"><span class="number">03 / BOUNDARY</span>Stopping the wait is not rolling back the work</h2>
+    <p>A client may close a connection when its timer fires. A framework may notify the handler that its caller has disconnected. Those are useful signals, but the service must observe them, propagate cancellation to its dependencies, and reach a point where work can still be stopped. Meanwhile, the database has its own execution state.</p>
+    <p>Cancellation therefore races with completion. If a cancellation request arrives before a transaction commits, the implementation may abort and roll back that transaction. If it arrives after commit, it cannot turn the completed transaction into one that never happened. Reversing an order would require a new business operation, such as cancellation of the order, with its own rules and failure possibilities.</p>
+    <p>This is not merely a theoretical distinction. PostgreSQL 17 documents that a query cancellation can have no effect if query execution has already finished; sending a cancellation request does not itself confirm success of the cancellation. <a href="https://www.postgresql.org/docs/17/protocol-flow.html#PROTOCOL-FLOW-CANCELING-REQUESTS">PostgreSQL 17 protocol documentation, §53.2.8</a>.</p>
+    <p>Deadlines and cooperative cancellation still matter: they limit waiting and can reduce wasted work. Their role is resource control. A design that needs “this order was definitely not created” must obtain stronger evidence from the operation’s authoritative state or from a documented guarantee that no execution occurred.</p>
+    <p>For example, if instrumentation reliably establishes that this sole attempt failed before any request was transmitted, it cannot have created an order through that attempt. Check the scope: a previous attempt or an SDK’s automatic retry may still have transmitted it. An exception named “timeout” usually does not provide this complete history.</p>
+  </section>
+
+  <section id="retry" aria-labelledby="retry-title">
+    <h2 id="retry-title"><span class="number">04 / APPLICATION</span>Give the operation an identity that survives retries</h2>
+    <p><strong>Idempotence</strong> means that repeating an operation has the same intended effect as applying it once. HTTP defines PUT, DELETE, and safe methods as idempotent. Their responses need not be identical. POST has no general guarantee of idempotence, though an application can provide one. Automatic retries of non-idempotent operations need knowledge that repeating the operation is safe or that the original was not applied. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110, §9.2.2</a>.</p>
+    <p>For our order API, introduce an <strong>idempotency key</strong>: a stable identifier for one purchase intent. The client generates <code>purchase-8f31</code> before sending A, persists it with that pending purchase, and uses the same key and business data for B. A genuinely new purchase gets a new key. Giving every retry a fresh key would preserve the original duplication problem.</p>
+    <h3>A possible server contract for this example</h3>
+    <ol>
+      <li><strong>Scope the key.</strong> Identify operations by authenticated customer and key, so unrelated customers do not share an operation.</li>
+      <li><strong>Claim and complete atomically.</strong> In one database transaction, enforce uniqueness of that identity, create the order, and record its ID and request data or a suitable fingerprint. Commit these records together.</li>
+      <li><strong>Resolve repeated attempts.</strong> A later request with the same identity and matching data returns the existing order. Conflicting data is rejected. Concurrent attempts must be serialized by the uniqueness/transaction mechanism, or receive a documented “in progress” result.</li>
+    </ol>
+    <p>Under this contract, A commits order 701 together with the record linking <code>purchase-8f31</code> to 701. Its reply can disappear. B finds that record and returns 701 without creating 702. If A’s transaction rolls back, neither record survives, so a retry can create the order. This reasoning depends on both records sharing the same atomic transaction.</p>
+    <p>A separate “check whether the key exists, then create the order” sequence is insufficient: two handlers can both see absence before either writes. Recording the key only after committing the order also leaves a crash window in which the order exists but its duplicate protection does not. The key is an input to a consistency mechanism, not a guarantee by itself.</p>
+    <p>Real API contracts differ. Stripe’s API v1, for example, stores results after execution begins, checks repeated parameters, and may prune keys once they are at least 24 hours old. Reusing a pruned key can start a new request. These details illustrate why clients must read the provider’s retention and retry rules. <a href="https://docs.stripe.com/api/idempotent_requests">Stripe: Idempotent requests</a>.</p>
+    <h3>Where this guarantee stops</h3>
+    <p>Our transaction protects order creation in one database. It does not automatically protect a payment sent to another service or an email sent before commit. Those effects need their own duplicate handling and recovery design. State clearly which business effect the key protects; “exactly once” without a scope hides these boundaries.</p>
+    <p>Retry timing is a separate decision. Use a finite retry budget and increasing delays with random variation when the API contract permits retries. This reduces synchronized load on an unhealthy service; it does not make an unsafe operation safe. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Amazon Builders’ Library: Timeouts, retries, and backoff with jitter</a>.</p>
+  </section>
+
+  <section id="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title"><span class="number">05 / TRANSFER</span>Investigate the operation, not just the exception</h2>
+    <p>When debugging a timeout, establish which component stopped waiting and which attempts actually ran. Correlate attempt IDs with the stable business-operation ID. Trace receipt, commit, response transmission, and client observation separately. A “request started” log does not prove commit; a missing log is not proof that execution never happened.</p>
+    <p>If the API offers an authoritative operation-status lookup, use it to resolve uncertainty. “Not found” from a lagging replica may reflect stale data. Even an authoritative absence can be temporary while the original request is still running. A safe recovery protocol must also prevent that original attempt from later creating a conflicting result, for example by resolving all attempts under the same retained key.</p>
+    <p>If neither safe repetition nor reliable outcome lookup exists, keep the operation marked uncertain and reconcile it instead of blindly submitting another purchase. Show the same distinction in user-facing state: “We are checking your order” can be more accurate than asserting that it failed.</p>
+    <div class="question">
+      <h3>Check your understanding</h3>
+      <p>Use the atomic order contract from section 4. The client sends key <code>purchase-8f31</code>. The server commits order 701 and its key record at 120 ms, then crashes before sending a reply. The client times out at 1,000 ms. The database survives and retains the committed records.</p>
+      <p><strong>Predict:</strong> What should a retry with the same key and data return? What changes if the client uses a new key? Would sending cancellation at 1,000 ms prevent the original order?</p>
+    </div>
+    <div class="answer">
+      <h3>Explained answer</h3>
+      <p><strong>The same key resolves to order 701.</strong> After recovery, the server can find the committed operation record even though the process that handled A has gone away. The result belongs to the stored operation, not to the old connection.</p>
+      <p><strong>A new key can create another order.</strong> The server sees a new operation identity; identical notebook data does not prove the customer intended a retry. The client must preserve the original key across attempts and restarts.</p>
+      <p><strong>Cancellation at 1,000 ms cannot prevent a commit that occurred at 120 ms.</strong> It is 880 ms too late for that transaction. Removing or canceling the order would be a separate operation. The timeout changed what the client knew, not what the database contained.</p>
+    </div>
+    <p class="takeaway">Before retrying, ask two separate questions: “What could already have happened?” and “What prevents the same intention from producing another effect?”</p>
+  </section>
+</main>
+<footer>
+  <p>Self-contained lecture notes. All reading content and diagrams work offline; source links require a connection. Times, IDs, and the order API contract are illustrative. Primary references were consulted on November 16, 2026.</p>
+</footer>
+</body>
+</html>

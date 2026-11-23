@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Explanatory document starter</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf9f6; --ink:#202a32; --muted:#52616b; --accent:#165e66; --line:#cbd2d5; --panel:#eef3f2; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:1rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.75 system-ui,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    :lang(ko) { word-break:keep-all; overflow-wrap:anywhere; }
+    a { color:var(--accent); text-underline-offset:.18em; overflow-wrap:anywhere; }
+    a:hover { text-decoration-thickness:.15em; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .skip { position:absolute; left:1rem; top:-5rem; padding:.5rem 1rem; background:white; }
+    .skip:focus { top:1rem; }
+    .page { max-width:72rem; margin:auto; padding:3rem clamp(1.15rem,4vw,4rem); }
+    header { border-bottom:1px solid var(--line); padding-bottom:1.7rem; margin-bottom:2rem; }
+    h1,h2,h3 { line-height:1.25; text-wrap:balance; }
+    h1 { font-size:clamp(2rem,5vw,3.4rem); max-width:22ch; margin:.3rem 0 1rem; }
+    h2 { font-size:1.65rem; margin-top:2.7rem; }
+    h3 { font-size:1.2rem; margin-top:1.8rem; }
+    p,li { max-width:76ch; }
+    .kicker { color:var(--muted); font-size:.9rem; letter-spacing:.05em; }
+    .lead { font-size:1.2rem; max-width:62ch; }
+    nav ul { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; padding:0; list-style:none; }
+    section { margin-block:2rem; }
+    figure { margin:1.6rem 0; }
+    figcaption,.note { color:var(--muted); font-size:.95rem; }
+    svg { display:block; width:100%; height:auto; }
+    .callout { background:var(--panel); border-left:4px solid var(--accent); padding:1rem 1.25rem; margin:1.5rem 0; }
+    .table-wrap { max-width:100%; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:.97rem; }
+    caption { text-align:left; font-weight:650; padding-bottom:.65rem; }
+    th,td { border-bottom:1px solid var(--line); padding:.7rem; vertical-align:top; }
+    th { background:var(--panel); }
+    code,pre { font-family:ui-monospace,Consolas,monospace; word-break:normal; }
+    code { overflow-wrap:anywhere; }
+    pre { max-width:100%; overflow:auto; padding:1rem; background:var(--panel); font-size:.9rem; }
+    details { margin:1.5rem 0; padding:.8rem 1rem; border:1px solid var(--line); }
+    summary { cursor:pointer; font-weight:650; }
+    label { display:block; font-weight:600; }
+    button,input,select { font:inherit; }
+    button { padding:.5rem 1rem; border:1px solid var(--accent); background:white; color:var(--accent); cursor:pointer; }
+    input { max-width:100%; accent-color:var(--accent); }
+    footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    [hidden] { display:none !important; }
+    .print-only { display:none; }
+    @media (max-width:40rem) { .page { padding-top:1.5rem; } h2 { font-size:1.4rem; } th,td { padding:.5rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+    @media print {
+      :root { --paper:white; --ink:black; --muted:#333; --line:#999; --panel:#f4f4f4; }
+      body { font-size:10.5pt; }
+      .page { max-width:none; padding:0; }
+      .skip,nav,.controls,.screen-only { display:none !important; }
+      .print-only { display:block; }
+      h1 { font-size:26pt; }
+      h2,h3 { break-after:avoid; }
+      figure,.callout,tr { break-inside:avoid; }
+      .table-wrap,pre { overflow:visible; }
+      pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+      a { color:inherit; }
+    }
+  </style>
+</head>
+<body>
+  <!-- This is an optional starter. Replace sample text and adapt the structure. -->
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="page">
+    <header>
+      <p class="kicker">EXPLANATORY DOCUMENT · STARTER</p>
+      <h1>Document title</h1>
+      <p class="lead">Replace with a direct statement of the subject, scope, and relevant problem. Write a subject-specific title.</p>
+    </header>
+    <nav aria-label="Contents"><ul><li><a href="#mechanism">Mechanism</a></li><li><a href="#example">Worked example</a></li><li><a href="#limits">Limits and application</a></li></ul></nav>
+    <main id="content">
+      <section id="mechanism"><h2>Mechanism</h2><p>Replace this heading with the specific mechanism. Explain the entities, state, and causes.</p></section>
+      <section id="example"><h2>Worked example</h2><p>Name the scenario in the heading. Show inputs, intermediate steps, and the outcome.</p></section>
+      <section id="limits"><h2>Assumptions and limitations</h2><p>Name the relevant boundary or failure case and explain its effect on the result.</p></section>
+    </main>
+    <footer>Replace with relevant provenance, source notes, or document scope.</footer>
+  </div>
+</body>
+</html>
