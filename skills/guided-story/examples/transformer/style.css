@@ -1,0 +1,17 @@
+/* label colours by meaning: MLP amber, query pink, key sky, value green, loss orange; the four
+   embedding groups (c0–c3) and the four heads (h0–h3) */
+.st-plabel.is-mlp .st-plabel-t{color:#F2A65A;border-color:rgba(242,166,90,0.5)}
+.st-plabel.is-q .st-plabel-t{color:#FF9BCB;border-color:rgba(255,155,203,0.5)}
+.st-plabel.is-k .st-plabel-t{color:#6CC8FF;border-color:rgba(108,200,255,0.5)}
+.st-plabel.is-v .st-plabel-t{color:#7FE0B0;border-color:rgba(127,224,176,0.5)}
+.st-plabel.is-loss .st-plabel-t{color:#FFB08F;border-color:rgba(255,138,92,0.5)}
+.st-plabel.is-c0 .st-plabel-t{color:#C9C0FF}
+.st-plabel.is-c1 .st-plabel-t{color:#9FE2FF}
+.st-plabel.is-c2 .st-plabel-t{color:#9FEBC6}
+.st-plabel.is-c3 .st-plabel-t{color:#F6D38C}
+.st-plabel.is-h0 .st-plabel-t{color:#7FE0B0;border-color:rgba(127,224,176,0.5)}
+.st-plabel.is-h1 .st-plabel-t{color:#7FD8FF;border-color:rgba(127,216,255,0.5)}
+.st-plabel.is-h2 .st-plabel-t{color:#C9BBFF;border-color:rgba(185,166,255,0.5)}
+.st-plabel.is-h3 .st-plabel-t{color:#FF9BCB;border-color:rgba(255,155,203,0.5)}
+.st-tbl th,.st-tbl td{text-align:right}
+.st-tbl th[scope="row"]{text-align:left}

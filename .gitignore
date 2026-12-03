@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .validation/
 .playwright-mcp/
+
+# Generated guided-story pages and their -src/-shots folders stay local;
+# the skill itself is tracked.
+*guided-story*
+!skills/guided-story/
+!skills/guided-story/**
