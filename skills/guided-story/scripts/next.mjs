@@ -214,8 +214,8 @@ const step = (n, title, todo, next, read) => steps.push({ n, title, ok: !todo.le
   const ahead = todo.length && R.ok && R.scaffold === false;
   step(2, 'design', todo, [
     ...(ahead ? ['The scene and the beats were started before the storyboard. Stop coding: write the storyboard now, then change the scene to do what its rows say.'] : []),
-    'Write brief.md in the scaffold\'s form: the answer and the reader; the picture, with a parts sheet for every station (the parts a person who has seen the real thing would expect, each with its real size, its finish, and what holds it, feeds it or joins it to the next part; ' + SK('references/modeling.md') + ' section 2); the chapter table; under "Storyboard", a "### n. id" heading and one table row per 핵심 beat for every chapter, each with what the model shows that differs from the row above; the deep dives as lines "Deep dive `id` from beat N (K beats): ..."; what 상세 adds to each chapter; the 개요 beats. ' + SK('examples/pellicle/brief.md') + ' is a finished one.'
-  ], [SK('references/story.md'), SK('references/levels.md'), SK('references/modeling.md') + ' (sections 1-2)']);
+    'Write brief.md in the scaffold\'s form: the answer and the reader; the term list (which technical terms stay in English, which the field commonly writes in Korean, and the coined forms not to use; ' + SK('references/korean.md') + ', 용어); the picture, with a parts sheet for every station (the parts a person who has seen the real thing would expect, each with its real size, its finish, and what holds it, feeds it or joins it to the next part; ' + SK('references/modeling.md') + ' section 2); the chapter table; under "Storyboard", a "### n. id" heading and one table row per 핵심 beat for every chapter, each with what the model shows that differs from the row above; the deep dives as lines "Deep dive `id` from beat N (K beats): ..."; what 상세 adds to each chapter; the 개요 beats. ' + SK('examples/pellicle/brief.md') + ' is a finished one.'
+  ], [SK('references/story.md'), SK('references/levels.md'), SK('references/modeling.md') + ' (sections 1-2)', SK('references/korean.md') + ' (용어)']);
 }
 
 // 3. block-out

@@ -37,7 +37,7 @@
     // thick. The real products' composition and thicknesses are not published; the proportions follow the
     // research stacks (about 20 nm of silicide, caps of a few nm). [name, nm, colour, metalness], bottom up.
     mesi: {
-      stack: [['보호막', 3, 0x7f8aa0, 0.2], ['금속 실리사이드', 20, 0x8c84a8, 0.75], ['보호막', 3, 0x7f8aa0, 0.2]],
+      stack: [['capping layer', 3, 0x7f8aa0, 0.2], ['금속 실리사이드', 20, 0x8c84a8, 0.75], ['capping layer', 3, 0x7f8aa0, 0.2]],
       core: 2,                            // bit masks over the stack
       cap: 1 + 4
     },
@@ -81,7 +81,7 @@
   // The candidates for the next EUV tools, as the sources describe them: 2 strong, 1 partly, 0 weak, -1 no
   // published result. [name, [transmission, heat, hydrogen, large-area making], notes for each].
   const CANDS = [
-    ['금속 실리사이드', [1, 1, 2, 2], ['약 90%', '약 400 W', '보호막', '양산 중']],
+    ['금속 실리사이드', [1, 1, 2, 2], ['약 90%', '약 400 W', 'capping', '양산 중']],
     ['CNT (코팅)', [2, 2, 1, 1], ['92~97%', '600 W+', '코팅 필요', '시험 생산']],
     ['흑연', [1, -1, 0, 0], ['87%', '자료 없음', '약함', '시편']],
     ['ZrSi₂ (연구)', [2, -1, -1, 0], ['92.7%', '자료 없음', '자료 없음', '실험실']]

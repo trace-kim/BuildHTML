@@ -9,6 +9,13 @@ finished one.
 - The reader: <who, what they already know, what they will do with it>.
 - Levels: 개요, 핵심, 상세 (or which, and why).
 - Based on: <the user's files / the web / own knowledge>; see research.md.
+- Terms (references/korean.md, 용어): technical terms in English, in Latin letters, unless the field commonly
+  writes them in Korean. Decide each while researching. Then list every word a reader would otherwise meet in a
+  coined or translated form. The build stops if a word on the third line is left anywhere a reader sees text,
+  so put a word there only if it is wrong everywhere on this page (`없음` if there are none).
+  - 영어로: <terms the field writes in English, kept in Latin letters>
+  - 한국어로: <terms the field commonly writes in Korean>
+  - 쓰지 않는 말: <the coined or translated forms, each with the term it stands for in parentheses>
 
 ## 2. The picture
 

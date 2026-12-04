@@ -96,7 +96,11 @@ The built page carries its whole text for every level in a no-JavaScript version
   on"?
 - Check every number against `research.md`.
 
-Then go through `korean.md`'s table once more against the text.
+Then go through `korean.md`'s table once more against the text. Check the terms too, against the term list in
+`brief.md`. Look for a term the field writes in English that has turned into a translation or a Hangul
+spelling: in a beat, a 3D label, a figure, a read-out or an aria label. Look for a term written two ways
+(stage and 스테이지). Look for an English particle chosen by spelling, not sound (peak은 for peak가). The
+build only finds the words on the list's last line.
 
 ## By hand
 

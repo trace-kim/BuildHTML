@@ -516,7 +516,7 @@
 
     // 6. the first generation's layers (thickness not to scale)
     gen1(p, L) {
-      const layers = [['열 방출층 (금속, 수 nm)', 10, '#8E86B8'], ['질화실리콘 보호막', 14, '#5E7A8C'], ['폴리실리콘 약 50 nm', 52, '#B9C6D8'], ['질화실리콘 보호막', 14, '#5E7A8C']];
+      const layers = [['열 방출층 (금속, 수 nm)', 10, '#8E86B8'], ['질화실리콘 capping layer', 14, '#5E7A8C'], ['폴리실리콘 약 50 nm', 52, '#B9C6D8'], ['질화실리콘 capping layer', 14, '#5E7A8C']];
       p.text('첫 세대 EUV 막의 단면', 150, 17, { align: 'center', size: 10.5, color: C.mute });
       let y = 34;
       layers.forEach((l, i) => {

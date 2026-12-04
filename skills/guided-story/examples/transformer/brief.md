@@ -11,6 +11,12 @@ for how a subject without a body gets one.
   마지막 토큰의 벡터로 다음 토큰의 확률을 구한다.**
 - The reader: someone with no background ("사전 지식 없이 보는 3D 투어"). Standard terms (토큰, 벡터,
   어텐션, MLP, 뉴런, 파라미터), each introduced once where it is first needed, never coined replacements.
+- Terms (references/korean.md, 용어): technical terms in English unless the field commonly writes them in
+  Korean. Korean writing on language models spells most of these in Hangul, so most stay Korean here.
+  - 영어로: MLP, top-k, top-p, RLHF, GPT
+  - 한국어로: 토큰, 벡터, 임베딩, 어텐션, 쿼리, 키, 밸류, 잔차 연결, 뉴런, 파라미터, 로짓, 소프트맥스, 샘플링,
+    온도, 손실, 역전파, 사전 학습, 미세 조정, KV 캐시, 컨텍스트 길이
+  - 쓰지 않는 말: 숫자 목록 (벡터), 서로 보기 (어텐션), 혼자 생각하기 (MLP)
 - One question runs through the whole tour: how does the model get from "서울은 한국의 수도, 도쿄는" to
   "일본", a word the sentence does not contain? Every chapter shows what its part adds to that answer.
 

@@ -440,6 +440,69 @@ STEPS.forEach((s) => (s.terms || []).forEach((t) => {
   termDefs.set(t[0], t[1]);
 }));
 
+// ---------- words the brief rules out ----------
+// Technical terms are written as the field writes them: in English unless Korean is common (references/korean.md,
+// 용어). brief.md section 1 lists the coined or translated forms the page must not use, on one line:
+//   - 쓰지 않는 말: 빈틈 (space), 봉우리 (peak), 바닥 신호 (dark signal)
+// None may be left anywhere a reader sees text: every string of the topic's script files (beats, briefs, 3D
+// names, canvas figures, instrument screens, aria labels) and about.html. Comments are skipped.
+{
+  const brief = has('brief.md') ? read(topic('brief.md')) : '';
+  const lines = brief.split('\n');
+  const KEY = /^\s*(?:[-*]\s*)?쓰지 않는 말\s*[:：]/;
+  const at = lines.findIndex((l) => KEY.test(l));
+  let val = at < 0 ? '' : lines[at].replace(KEY, '');
+  if (at >= 0) {
+    // a list item wrapped onto the next lines (indented deeper, not a new item)
+    const ind = lines[at].search(/\S/);
+    for (let i = at + 1; i < lines.length && lines[i].trim() && lines[i].search(/\S/) > ind && !/^\s*[-*]\s/.test(lines[i]); i++) val += ' ' + lines[i].trim();
+  }
+  // a line still holding the scaffold's <placeholder> is next.mjs's to report
+  const words = /</.test(val) ? [] : val.replace(/\([^)]*\)|（[^）]*）/g, ' ').split(/[,，、·;]/)
+    .map((w) => w.replace(/[`'"‘’“”*]/g, '').trim()).filter((w) => w && !/^(없음|none|n\/a|-)$/i.test(w));
+  // code comments become spaces, so offsets and line numbers stay those of the file
+  const uncomment = (s) => {
+    let out = '';
+    let q = null;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (q) {
+        out += c;
+        if (c === '\\') { out += s[i + 1] || ''; i++; } else if (c === q) q = null;
+        continue;
+      }
+      if (c === '/' && (s[i + 1] === '/' || s[i + 1] === '*')) {
+        const line = s[i + 1] === '/';
+        const stop = line ? s.indexOf('\n', i) : s.indexOf('*/', i + 2);
+        const end = stop < 0 ? s.length : line ? stop : stop + 2;
+        out += s.slice(i, end).replace(/[^\n]/g, ' ');
+        i = end - 1;
+        continue;
+      }
+      if (c === '"' || c === "'" || c === '`') q = c;
+      out += c;
+    }
+    return out;
+  };
+  const texts = Object.keys(T).map((f) => [f, uncomment(T[f])]);
+  if (aboutHtml) texts.push(['about.html', aboutHtml.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '))]);
+  const KO = /[가-힣]/;
+  words.forEach((w) => {
+    if (w.replace(/\s+/g, '').length < 2) { W('brief.md, 쓰지 않는 말: "' + w + '" is one letter, part of too many words to check: reword the line or check it by reading'); return; }
+    const body = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+    const re = new RegExp((KO.test(w[0]) ? '(?<![가-힣])' : '(?<![A-Za-z])') + body + (KO.test(w[w.length - 1]) ? '' : '(?![A-Za-z])'), KO.test(w) ? 'g' : 'gi');
+    const hits = [];
+    texts.forEach(([f, s]) => {
+      let m;
+      while ((m = re.exec(s))) {
+        const ln = s.slice(0, m.index).split('\n').length;
+        hits.push(f + ':' + ln + ' "' + s.split('\n')[ln - 1].trim().slice(0, 50) + '"');
+      }
+    });
+    if (hits.length) P('term "' + w + '" is on brief.md\'s 쓰지 않는 말 line but a reader still sees it (' + hits.length + '×): ' + hits.slice(0, 4).join(', ') + (hits.length > 4 ? ' …' : '') + '. Write the term the brief chose (references/korean.md, 용어)');
+  });
+}
+
 // ---------- text lost in writing ----------
 // A file written through a shell that does not write UTF-8 (Windows PowerShell 5.1 piping text into a program,
 // for one) turns every character it cannot encode into "?": the Korean is gone, and so are ×, µ, ², —. It

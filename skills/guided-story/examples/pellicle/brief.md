@@ -11,6 +11,12 @@ The plan of the page. Written before the scene code and kept up to date. Facts a
 - Levels: 개요 (17 beats), 핵심 (61 beats, 4 deep dives), 상세 (134 beats).
 - Based on: papers, patents, company releases and trade press read for `research.md` (compiled 2026-12),
   plus transmissions computed from the CXRO tables.
+- Terms (references/korean.md, 용어): technical terms in English unless the field commonly writes them in
+  Korean. Most of this subject's terms have common Korean forms; the membrane's protective layers do not.
+  - 영어로: capping layer, CNT (처음에 탄소 나노튜브로 풀이), High-NA, ArF, Mo/Si
+  - 한국어로: 펠리클, 포토마스크, 노광기, 투영 렌즈, 초점면, 반복 결함, 투과율, 방사율, 열 복사, 수소 라디칼,
+    실리사이드, 다층 박막, 헤이즈, 양극산화, 스터드, 오버레이
+  - 쓰지 않는 말: 보호막 (capping layer)
 
 ## 2. The picture
 
@@ -218,7 +224,7 @@ no edge near it, 74% and 84% → transmission falls exponentially with thickness
 
 | beat | the sentence says | anchor | the model shows (phase) | view | names / values / close-up | term |
 |------|-------------------|--------|-------------------------|------|---------------------------|------|
-| 1 | the magnified cross-section: a silicide layer between thin protective layers, tens of nm in all | the sample's edge | the three layers slide apart from each other (`stack`, loops) | the sample | names: 보호막, 금속 실리사이드, 보호막 | |
+| 1 | the magnified cross-section: a silicide layer between thin capping layers, tens of nm in all | the sample's edge | the three layers slide apart from each other (`stack`, loops) | the sample | names: capping layer, 금속 실리사이드, capping layer | |
 | 2 | the silicide is a compound of silicon and a metal such as Mo or Zr: still transparent, with a high melting point and hard | the sample's edge | the layers settle together; the silicide core lights (`core`) | the sample | names: the same three, the core lit | 금속 실리사이드 |
 | 3 | the metal raises emissivity, the ability to shed heat as infrared, so the membrane balances at a lower temperature | the infrared leaving the top | the membrane glows orange and infrared leaves its faces (`emis`) | the sample | name: 적외선으로 나가는 열 | 방사율 |
 | 4 | the protective layers keep hydrogen radicals from etching or oxidising the silicide, and are only a few nm because they absorb too | the sample's edge | the glow goes; the two protective layers light (`cap`) | the sample | names: the three layers, the two caps lit | |

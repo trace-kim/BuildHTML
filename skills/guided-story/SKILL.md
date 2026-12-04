@@ -39,6 +39,10 @@ a depth and can switch at any time:
 - **One idea per beat**, the central point first, at most one `==key phrase==`; each beat puts something new
   on the screen. More detail means more beats, a deep dive or a deeper level, never a longer beat.
 - **Natural Korean, no AI tone** (`references/korean.md`, before writing and again before delivering).
+- **Technical terms in English unless the field commonly writes them in Korean** (`references/korean.md`,
+  용어): absorber, capping layer, CD, line, space, stage, peak stay in Latin letters; 반사율, 파장, 펠리클,
+  토큰 stay Korean. Never coin a translation (빈틈 for space, 봉우리 for peak). This holds for every string a
+  reader sees, 3D labels and figures included; `brief.md` lists the terms and the build enforces the list.
 - **Write every file with your file-writing tool, never through a shell** (pipe, `echo`, `Set-Content`,
   `Out-File`, `>`): Windows PowerShell 5.1 turns Korean and × µ ² — into `?`, irreversibly.
 - **Only what the research supports.** Every number and claim is in `research.md` with its source and how
@@ -68,7 +72,7 @@ at, what I fixed`); a line saying something is not done yet does not count.
 | --- | --- | --- | --- |
 | 0 the bar | `node SKILL_DIR/scripts/new.mjs <name>-src` starts the folder and photographs the worked example; look at those pictures and `references/gallery/` | `references/the-bar.md` | `bar` |
 | 1 research | `research.md`: the user's files first, then the web, then your own knowledge, each fact tagged and sourced, including what every part looks like | the scaffold's `research.md` | |
-| 2 design | `brief.md`: the answer, the picture with a **parts sheet per station**, the chapters, a storyboard row per 핵심 beat (what the model shows must differ from the row above), the dives, 상세 and 개요 | `references/story.md`, `references/levels.md`, `references/modeling.md` 1–2 | |
+| 2 design | `brief.md`: the answer, the **term list**, the picture with a **parts sheet per station**, the chapters, a storyboard row per 핵심 beat (what the model shows must differ from the row above), the dives, 상세 and 개요 | `references/story.md`, `references/levels.md`, `references/modeling.md` 1–2, `references/korean.md` 용어 | |
 | 3 block-out | every station as rough, correctly sized bodies; floor, proxies, anchors, views; every chapter with its card and one beat; remove `scaffold: true` from `page.js`; build and photograph | `references/modeling.md`, `references/scene.md`, `references/format.md` | `blockout` |
 | 4 chapters | one at a time: build its parts sheet with finishes and part builders, its states and phases, views, beats, card, close-ups; photograph with `--only <id> --motion`; fix | `references/modeling.md` 3–6, `references/korean.md`, `references/review.md` | the chapter's id |
 | 5 depth | the deep dives, then 상세 (a beat for every parameter, condition, limit, failure, dated example), then 개요 written fresh; photograph each level | `references/levels.md` | `dives`, `lv3`, `lv1` |
