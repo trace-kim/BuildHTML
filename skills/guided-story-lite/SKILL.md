@@ -78,6 +78,9 @@ to see it: `node SKILL_DIR/scripts/build.mjs SKILL_DIR/example disc-brake.html`.
   eased values at 0.6, 2.5 and 6 s of every beat.
 - **Running out of time.** A page with fewer chapters that builds cleanly is better than a half-written one:
   stop at a chapter boundary, build, hand over, and say what is left.
+- **Fixing a finished page later.** If the user later asks for small text or picture fixes on an already-built
+  standalone HTML file (with or without its `-src` folder), the separate `guided-story-edit` skill handles
+  targeted edits directly on the HTML; it is not part of creating a new page here.
 
 ## Licence
 

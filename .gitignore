@@ -10,3 +10,6 @@ __pycache__/
 !skills/guided-story/**
 !skills/guided-story-lite/
 !skills/guided-story-lite/**
+!skills/guided-story-edit/
+!skills/guided-story-edit/**
+!tests/guided-story-edit.test.mjs
