@@ -1,0 +1,191 @@
+</head>
+<body>
+<main class="st-app">
+  <div class="st-scene">
+    <div class="lms-root" id="lms-root">
+      <canvas id="lms-canvas" role="img" aria-label="{{CANVAS_LABEL}}"></canvas>
+      <div class="lms-markers" id="lms-markers" hidden></div>
+      <div class="lms-msg" id="lms-loading">3D 모델을 만드는 중…</div>
+      <div class="lms-msg lms-err" id="lms-error" role="alert" hidden></div>
+    </div>
+    <!-- the leader under the names: where it crosses one on its way, it passes behind it -->
+    <svg class="st-leader" id="st-leader" aria-hidden="true" hidden>
+      <path class="st-leader-line" id="st-leader-line"></path>
+      <circle class="st-leader-ring" id="st-leader-ring" r="7"></circle>
+      <circle class="st-leader-dot" id="st-leader-dot" r="3"></circle>
+    </svg>
+    <div class="st-plabels" id="st-plabels" aria-hidden="true"></div>
+  </div>
+
+  <header class="st-top">
+    <div class="st-brand">
+      <span class="st-brand-title">{{BRAND}}</span>
+      <span class="st-brand-count" id="st-count"></span>
+    </div>
+    <div class="st-controls">
+      <div class="st-lv" id="st-lv" role="radiogroup" aria-label="설명 깊이" hidden></div>
+      <button type="button" class="st-pill st-free" id="st-free" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>
+        <span>자유 탐색</span>
+      </button>
+      <!-- 자동 재생 and its speed, one pill: the options are filled from RATES (story.js) -->
+      <div class="st-playset" id="st-playset">
+        <button type="button" class="st-pill st-play" id="st-play">
+          <svg id="st-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+          <svg id="st-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg>
+          <span id="st-play-label">자동 재생</span>
+        </button>
+        <select class="st-rate" id="st-rate" aria-label="자동 재생 속도" title="자동 재생 속도 (&lt; &gt; 키)"></select>
+      </div>
+      <button type="button" class="st-round st-restart" id="st-restart" aria-label="처음 화면으로" title="처음 화면으로">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v9h12v-9"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="st-tools" id="st-tools" role="toolbar" aria-label="3D 보기 도구">
+    <button type="button" class="st-tool" id="st-zoom-in" aria-label="확대 (+ 키)" title="확대 (+)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+    <button type="button" class="st-tool" id="st-zoom-out" aria-label="축소 (− 키)" title="축소 (−)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+    </button>
+    <button type="button" class="st-tool" id="st-home" aria-label="안내 시점으로 돌아가기 (R 키)" title="안내 시점으로 (R)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+    </button>
+    <span class="st-tool-sep" aria-hidden="true"></span>
+    <button type="button" class="st-tool" id="st-labels-btn" aria-pressed="true" aria-label="3D 모델에 이름과 값 표시" title="이름과 값 표시">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"></path><circle cx="7.5" cy="8.5" r="1.3"></circle></svg>
+    </button>
+  </div>
+
+  <section class="st-hero" id="st-hero" aria-labelledby="st-h1">
+    <span class="st-kicker">{{KICKER}}</span>
+    <h1 class="st-h1" id="st-h1">{{H1}}</h1>
+    <p class="st-intro">{{INTRO}}</p>
+    <ol class="st-flow" aria-label="{{FLOW_LABEL}}">
+{{FLOW}}
+    </ol>
+    <ul class="st-how">
+{{HOW}}
+    </ul>
+    <!-- the depth levels: the reader picks one before starting (and can switch at any time from the top bar) -->
+    <div class="st-levels" id="st-levels" role="radiogroup" aria-label="설명 깊이 고르기" hidden></div>
+    <div class="st-hero-row">
+      <button type="button" class="st-begin" id="st-begin">
+        <span id="st-begin-label">투어 시작</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+      <button type="button" class="st-link" id="st-begin-first" hidden>처음부터 보기</button>
+      <button type="button" class="st-link" data-open="st-about">투어의 근거와 한계</button>
+    </div>
+  </section>
+
+  <section class="st-card" id="st-card" aria-labelledby="st-title" hidden>
+    <div class="st-card-head">
+      <span class="st-group" id="st-group"></span>
+      <span class="st-num" id="st-num"></span>
+    </div>
+    <h2 class="st-title" id="st-title"></h2>
+    <p class="st-brief" id="st-brief"></p>
+    <!-- what goes into the step and what comes out of it -->
+    <dl class="st-io" id="st-io">
+      <div><dt>입력</dt><dd id="st-io-in"></dd></div>
+      <div><dt>결과</dt><dd id="st-io-out"></dd></div>
+    </dl>
+    <!-- the ways this step can be done: what is chosen and the choices, the default first -->
+    <div class="st-methods" id="st-methods" hidden>
+      <p class="st-methods-h">이 {{UNIT}}에서 고를 수 있는 방법</p>
+      <dl id="st-method-list"></dl>
+    </div>
+    <p class="st-illus" id="st-illus"></p>
+    <!-- in 자유 탐색 the note is hidden: this leaves free mode and shows the step's explanation -->
+    <button type="button" class="st-guide" id="st-guide" hidden>이 {{UNIT}} 설명 보기
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+    <details class="st-more" id="st-more">
+      <summary>용어와 세부 사항</summary>
+      <dl class="st-terms" id="st-terms"></dl>
+      <div class="st-more-text" id="st-more-text"></div>
+      <p class="st-src" id="st-src"></p>
+      <div class="st-more-links">
+        <button type="button" class="st-about-link" data-open="st-gloss">용어 모음</button>
+        <button type="button" class="st-about-link" data-open="st-about">투어의 근거와 한계</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="st-note" id="st-note" aria-label="현재 설명" hidden>
+    <button type="button" class="st-back" id="st-back" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      <span id="st-back-label"></span>
+    </button>
+    <figure class="st-fig" id="st-fig" hidden>
+      <canvas class="st-mech" id="st-mech" role="img"></canvas>
+    </figure>
+    <p class="st-say" id="st-say" aria-live="polite"></p>
+    <!-- the deep dive this beat offers: a short branch of its own that leads back here -->
+    <button type="button" class="st-deep" id="st-deep" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v7a4 4 0 0 0 4 4h9"></path><path d="M15 11l4 4-4 4"></path></svg>
+      <span class="st-deep-text"><span class="st-deep-tag" id="st-deep-tag">더 깊이 보기</span><span class="st-deep-label" id="st-deep-label"></span></span>
+      <span class="st-deep-n" id="st-deep-n"></span>
+    </button>
+    <div class="st-note-nav">
+      <button type="button" class="st-mini" id="st-replay" aria-label="이 장면의 움직임 다시 보기" title="움직임 다시 보기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4v4h4"></path></svg>
+      </button>
+      <button type="button" class="st-mini" id="st-prev" aria-label="이전 설명" title="이전 (←)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+      <div class="st-dots" id="st-dots" role="group" aria-label="이 {{UNIT}}의 설명 순서"></div>
+      <button type="button" class="st-next" id="st-next" title="다음 (→ 또는 Space)">
+        <span id="st-next-label">다음</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </section>
+
+  <nav class="st-nav" aria-label="{{UNIT}} 목록">
+    <div class="st-parts" id="st-parts"></div>
+  </nav>
+
+  <div class="st-tip" id="st-tip" aria-hidden="true" hidden>
+    <span class="st-tip-name" id="st-tip-name"></span>
+    <span class="st-tip-hint" id="st-tip-hint"></span>
+  </div>
+</main>
+
+<dialog class="st-dialog" id="st-gloss" aria-labelledby="st-gloss-h">
+  <div class="st-dialog-in">
+    <div class="st-dialog-head">
+      <h2 id="st-gloss-h">용어 모음</h2>
+      <button type="button" class="st-close" data-close aria-label="닫기">×</button>
+    </div>
+    <p>투어에 나오는 순서대로 정리했습니다. {{UNIT}} 이름을 누르면 그 용어가 나오는 설명으로 이동합니다.</p>
+    <dl class="st-gloss" id="st-gloss-list"></dl>
+  </div>
+</dialog>
+
+<dialog class="st-dialog" id="st-about" aria-labelledby="st-about-h">
+  <div class="st-dialog-in">
+    <div class="st-dialog-head">
+      <h2 id="st-about-h">이 투어의 근거와 한계</h2>
+      <button type="button" class="st-close" data-close aria-label="닫기">×</button>
+    </div>
+{{ABOUT}}
+
+    <h3>출처</h3>
+    <ol id="st-about-src"></ol>
+  </div>
+</dialog>
+
+<article class="st-static" id="st-static">
+  <h1>{{H1}}</h1>
+  <p>{{STATIC_INTRO}}</p>
+<!--@@STATIC@@-->
+</article>
+
+<script>
+(function () {
+  'use strict';
+

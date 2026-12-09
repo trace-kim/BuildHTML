@@ -8,3 +8,5 @@ __pycache__/
 *guided-story*
 !skills/guided-story/
 !skills/guided-story/**
+!skills/guided-story-lite/
+!skills/guided-story-lite/**
